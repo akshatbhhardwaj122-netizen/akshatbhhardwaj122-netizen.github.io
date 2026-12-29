@@ -36,3 +36,17 @@
   window.addEventListener('resize', measure);
   setTimeout(measure, 850);
 })();
+
+// Keep the theme icon consistent with the action shown on the button.
+(() => {
+  const button = document.querySelector('.theme-toggle');
+  const icon = button?.querySelector('svg');
+  const label = button?.querySelector('span');
+  if (!icon || !label) return;
+  const sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+  const moon = '<path d="M21 12.7A9 9 0 1 1 11.3 3a7 7 0 0 0 9.7 9.7Z"/>';
+  const syncIcon = () => { icon.innerHTML = label.textContent === 'Light' ? sun : moon; };
+  syncIcon();
+  button.addEventListener('click', syncIcon);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', syncIcon);
+})();
